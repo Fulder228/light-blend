@@ -28,15 +28,32 @@ jobs:
       - name: Import the built site
         if: hashFiles('public/index.html') == ''
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          base="https://light-blend-1s74zh-preview.freebuff.site"
+          report="import-report.txt"
           mkdir -p public
+          : > "$report"
+          bad=0
           while read -r sum path; do
-            curl -fsS --retry 3 --max-time 60 --create-dirs \
-              -o "public/$path" "https://light-blend-1s74zh-preview.freebuff.site/$path"
+            code=$(curl -sSL --max-time 45 --create-dirs -o "public/$path" \
+              -w '%{http_code}' "$base/$path" 2>>"$report" || echo 000)
+            got=$(sha256sum "public/$path" 2>/dev/null | cut -d' ' -f1 || true)
+            printf '%s %s %s\n' "$code" "$path" "$got" >> "$report"
+            if [ "$code" != "200" ] || [ "$got" != "$sum" ]; then
+              bad=$((bad + 1))
+            fi
           done < files.txt
-          (cd public && sha256sum -c ../files.txt --quiet)
+          echo "mismatches=$bad" >> "$report"
+          cat "$report"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$bad" -gt 0 ]; then
+            git add "$report"
+            git commit -m "Record the site import failure" || true
+            # actions/checkout leaves a detached HEAD, so name the branch.
+            git push origin HEAD:main || true
+            exit 1
+          fi
           git add public
           git commit -m "Add built site files"
           # actions/checkout leaves a detached HEAD, so name the branch.
