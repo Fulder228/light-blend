@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -22,43 +22,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-
-      # First run only: pull the built site from its staging deployment and
-      # commit it, so every later build works from this repository alone.
-      - name: Import the built site
-        if: hashFiles('public/index.html') == ''
-        run: |
-          set -uo pipefail
-          base="https://light-blend-1s74zh-preview.freebuff.site"
-          report="import-report.txt"
-          mkdir -p public
-          : > "$report"
-          bad=0
-          while read -r sum path; do
-            code=$(curl -sSL --max-time 45 --create-dirs -o "public/$path" \
-              -w '%{http_code}' "$base/$path" 2>>"$report" || echo 000)
-            got=$(sha256sum "public/$path" 2>/dev/null | cut -d' ' -f1 || true)
-            printf '%s %s %s\n' "$code" "$path" "$got" >> "$report"
-            if [ "$code" != "200" ] || [ "$got" != "$sum" ]; then
-              bad=$((bad + 1))
-            fi
-          done < files.txt
-          echo "mismatches=$bad" >> "$report"
-          cat "$report"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$bad" -gt 0 ]; then
-            git add "$report"
-            git commit -m "Record the site import failure" || true
-            # actions/checkout leaves a detached HEAD, so name the branch.
-            git push origin HEAD:main || true
-            exit 1
-          fi
-          git add public
-          git commit -m "Add built site files"
-          # actions/checkout leaves a detached HEAD, so name the branch.
-          git push origin HEAD:main
-
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
