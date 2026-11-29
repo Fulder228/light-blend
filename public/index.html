@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Light Blend — cut through the learning curve</title>
+  <meta name="description" content="Light Blend is a browser 3D studio for absolute beginners. Follow short guided lessons, build a scene from simple shapes, animate it and export it — no installs, no jargon." />
+  <meta name="theme-color" content="#0e1013" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <div class="site">
+    <!-- =====================================================================
+         Navigation
+         ================================================================== -->
+    <header class="nav">
+      <div class="nav__inner wrap">
+        <a class="mark" href="index.html" aria-label="Light Blend home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M3.5 3.5h25v14.2L18.3 29.5H3.5z" stroke="currentColor" stroke-width="1.8" />
+            <path class="mark__wedge" d="M28.5 17.7v11.8H18.3z" />
+          </svg>
+          Light Blend
+        </a>
+
+        <nav class="nav__links" aria-label="Page sections">
+          <a href="#how">How it works</a>
+          <a href="#lessons">Lessons</a>
+          <a href="#assistant">Assistant</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav__actions">
+          <a class="nav__account" href="account.html">Sign in</a>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
+            </svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z" />
+            </svg>
+          </button>
+          <a class="btn btn--sm btn--quiet" href="app.html">Open editor</a>
+          <a class="btn btn--sm btn--accent" href="app.html">Start creating</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===================================================================
+           Hero
+           ================================================================ -->
+      <section class="hero">
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">Browser 3D for absolute beginners</p>
+            <h1 class="hero__title">Cut through the<br /><span>learning curve.</span></h1>
+            <p class="lede">
+              Light Blend is a small, sharp 3D studio you can learn in one sitting. Follow a
+              guided lesson, stack a few shapes, press play — your first animated scene takes
+              about ten minutes.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--accent btn--lg" href="app.html">
+                Start creating
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 19 19 5M9 5h10v10" />
+                </svg>
+              </a>
+              <a class="btn btn--lg btn--quiet" href="#lessons">Browse the lessons</a>
+            </div>
+
+            <ul class="hero__facts">
+              <li>No install</li>
+              <li>No account needed</li>
+              <li>Saves as JSON</li>
+            </ul>
+          </div>
+
+          <div class="hero__stage" aria-label="Animated preview of a Light Blend scene">
+            <canvas id="showcase"></canvas>
+            <span class="hero__corner hero__corner--tl" aria-hidden="true"></span>
+            <span class="hero__corner hero__corner--br" aria-hidden="true"></span>
+            <div class="hero-chip hero-chip--a"><span></span>Cube added</div>
+            <div class="hero-chip hero-chip--b"><span></span>Keyframe 12 set</div>
+            <p class="hero__stage-label">Live preview · three primitives · one light rig</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           How it works
+           ================================================================ -->
+      <section class="section section--raised" id="how">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">How it works</p>
+              <h2 class="section__title">Three moves, start to play.</h2>
+            </div>
+            <p class="section__note">
+              You never have to hunt through a menu. Every lesson points at the exact button,
+              and the scene checks your work as you go.
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <p class="step__num">01</p>
+              <h3 class="step__title">Pick a lesson</h3>
+              <p class="step__text">
+                Six short lessons, five to eight steps each. Start with
+                <em>Your First Shape</em> and work down the list at your own speed.
+              </p>
+            </article>
+            <article class="step">
+              <p class="step__num">02</p>
+              <h3 class="step__title">Cut, place, colour</h3>
+              <p class="step__text">
+                Add a shape from the left rail. One gizmo at a time — move, turn or resize.
+                Then open Shape &amp; colour and give it a material.
+              </p>
+            </article>
+            <article class="step">
+              <p class="step__num">03</p>
+              <h3 class="step__title">Press play</h3>
+              <p class="step__text">
+                Drop keyframes on the timeline, choose an easing curve, and watch your scene
+                move. Export a PNG still, a GLB model or an animated GIF.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Lessons
+           ================================================================ -->
+      <section class="section" id="lessons">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">Lessons</p>
+              <h2 class="section__title">Six lessons, ten minutes.</h2>
+            </div>
+            <p class="section__note">
+              Each step holds one idea, ticks itself off when you have done it, and can be
+              skipped if you would rather explore.
+            </p>
+          </div>
+
+          <div class="lessons">
+            <article class="lesson-card">
+              <div class="lesson-card__top">
+                <span>01 · Basics</span>
+                <svg class="lesson-card__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M16 4l10 5.5v13L16 28 6 22.5v-13L16 4z" />
+                  <path d="M6 9.5 16 15l10-5.5M16 15v13" />
+                </svg>
+              </div>
+              <h3 class="lesson-card__title">Your First Shape</h3>
+              <p class="lesson-card__text">Add a cube, orbit around it, and move it with the gizmo.</p>
+              <p class="lesson-card__meta"><span>8 steps</span><span>2 min</span></p>
+            </article>
+
+            <article class="lesson-card">
+              <div class="lesson-card__top">
+                <span>02 · Look</span>
+                <svg class="lesson-card__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="16" cy="16" r="11" />
+                  <circle cx="16" cy="16" r="3.4" />
+                  <path d="M16 5v4M27 16h-4M16 27v-4M5 16h4" />
+                </svg>
+              </div>
+              <h3 class="lesson-card__title">Shape &amp; Colour</h3>
+              <p class="lesson-card__text">Type exact numbers, then give a shape a colour, metal, matte or see-through.</p>
+              <p class="lesson-card__meta"><span>7 steps</span><span>3 min</span></p>
+            </article>
+
+            <article class="lesson-card">
+              <div class="lesson-card__top">
+                <span>03 · Build</span>
+                <svg class="lesson-card__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="10" y="9" width="12" height="10" />
+                  <path d="M14 19v5h-4M18 19v5h4M16 9V5" />
+                  <path d="M13 13h1.5M17.5 13H19" />
+                </svg>
+              </div>
+              <h3 class="lesson-card__title">Build a Character</h3>
+              <p class="lesson-card__text">Stack simple shapes into a little robot you can pose and copy.</p>
+              <p class="lesson-card__meta"><span>8 steps</span><span>4 min</span></p>
+            </article>
+
+            <article class="lesson-card">
+              <div class="lesson-card__top">
+                <span>04 · Light</span>
+                <svg class="lesson-card__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="16" cy="16" r="6" />
+                  <path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3" />
+                </svg>
+              </div>
+              <h3 class="lesson-card__title">Lighting</h3>
+              <p class="lesson-card__text">Aim the key light, add a fill, and soften the shadows.</p>
+              <p class="lesson-card__meta"><span>5 steps</span><span>3 min</span></p>
+            </article>
+
+            <article class="lesson-card">
+              <div class="lesson-card__top">
+                <span>05 · Animate</span>
+                <svg class="lesson-card__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <circle cx="13" cy="20" r="7" />
+                  <path d="M13 13c0-4 3-6 7-6M23 4l-3 3 3 3" stroke-dasharray="2 2.4" />
+                  <path d="M6 27h20" />
+                </svg>
+              </div>
+              <h3 class="lesson-card__title">Bouncing Ball</h3>
+              <p class="lesson-card__text">Set three keyframes and add bounce easing to your first animation.</p>
+              <p class="lesson-card__meta"><span>7 steps</span><span>4 min</span></p>
+            </article>
+
+            <article class="lesson-card">
+              <div class="lesson-card__top">
+                <span>06 · Share</span>
+                <svg class="lesson-card__glyph" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M16 4v15M10 13l6 6 6-6" />
+                  <path d="M6 21v6h20v-6" />
+                </svg>
+              </div>
+              <h3 class="lesson-card__title">Export Your Work</h3>
+              <p class="lesson-card__text">Save the scene as JSON, then export a PNG, a GLB or a GIF.</p>
+              <p class="lesson-card__meta"><span>5 steps</span><span>2 min</span></p>
+            </article>
+          </div>
+
+          <div class="lessons__foot">
+            <a class="btn btn--sm" href="app.html?lesson=first-shape">Start with lesson 01</a>
+            <p>Lessons are JSON files, so new ones drop in without touching code.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Assistant
+           ================================================================ -->
+      <section class="section section--raised" id="assistant">
+        <div class="wrap assistant">
+          <div>
+            <p class="eyebrow">Assistant</p>
+            <h2 class="section__title">A mentor in the side panel.</h2>
+            <p class="lede" style="margin-top: 1.1rem">
+              Ask in plain words. The assistant sees which lesson you are on, what is selected
+              and how the scene is lit — so it can point at the right button instead of
+              writing an essay. Add your own Gemini, Claude or OpenAI key and it can also
+              build: “make an apple”, review the plan, press Apply.
+            </p>
+
+            <div class="assistant__chips">
+              <a class="assistant__chip" href="app.html#assistant">Why is my shape black?</a>
+              <a class="assistant__chip" href="app.html#assistant">How do I make a ball bounce?</a>
+              <a class="assistant__chip" href="app.html#assistant">What does Smooth do?</a>
+            </div>
+
+            <a class="btn btn--sm btn--quiet" href="app.html#assistant">Open the assistant</a>
+          </div>
+
+          <div class="chat-mock" aria-hidden="true">
+            <div class="chat-mock__head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+              </svg>
+              Assistant · knows your scene
+            </div>
+
+            <div class="bubble bubble--bot">
+              Your shape looks black because nothing is lighting that side yet. Two quick fixes:
+              <ol>
+                <li>Orbit so the shape sits in the light from the top right.</li>
+                <li>If Metal is at 1, pull it down to about 0.1 — dark metal reflects a dark room.</li>
+              </ol>
+            </div>
+
+            <div class="bubble bubble--me">How do I make the ball bounce?</div>
+
+            <div class="bubble bubble--bot">
+              Three keyframes and one easing change. Want me to highlight the buttons for you?
+            </div>
+
+            <div class="chat-mock__input">
+              <span>Ask about the scene…</span>
+              <kbd>Enter</kbd>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           Gallery
+           ================================================================ -->
+      <section class="section" id="gallery">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">Starter scenes</p>
+              <h2 class="section__title">Start from something.</h2>
+            </div>
+            <p class="section__note">
+              Four small scenes made only of primitives. Open one, take it apart, and make it
+              yours. Every piece is selectable.
+            </p>
+          </div>
+
+          <div class="gallery">
+            <a class="gallery-card" href="app.html">
+              <div class="gallery-card__art">
+                <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                  <rect x="44" y="30" width="32" height="26" />
+                  <path d="M60 30V20" /><circle class="lime" cx="60" cy="17" r="2.6" stroke="none" />
+                  <circle cx="53" cy="41" r="3" /><circle cx="67" cy="41" r="3" />
+                  <path d="M54 50h12" />
+                  <rect x="48" y="56" width="24" height="20" />
+                  <path d="M48 60 38 72M72 60l10 12M54 76v10M66 76v10" />
+                </svg>
+              </div>
+              <div class="gallery-card__foot">
+                Robot <span>12 parts</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M9 5h10v10" /></svg>
+              </div>
+            </a>
+
+            <a class="gallery-card" href="app.html">
+              <div class="gallery-card__art">
+                <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                  <path d="M22 52 60 24l38 28" />
+                  <path d="M32 52h56v34H32z" />
+                  <path d="M52 68h16v18H52z" />
+                  <rect x="40" y="58" width="10" height="10" />
+                  <rect class="lime" x="74" y="32" width="8" height="14" stroke="none" />
+                  <path d="M18 88h84" />
+                </svg>
+              </div>
+              <div class="gallery-card__foot">
+                House <span>9 parts</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M9 5h10v10" /></svg>
+              </div>
+            </a>
+
+            <a class="gallery-card" href="app.html">
+              <div class="gallery-card__art">
+                <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                  <path d="M57 88V64M63 88V64" />
+                  <circle cx="60" cy="48" r="16" />
+                  <circle cx="45" cy="57" r="11" />
+                  <circle cx="75" cy="57" r="11" />
+                  <circle class="lime" cx="74" cy="40" r="3" stroke="none" />
+                  <path d="M28 88h64" />
+                </svg>
+              </div>
+              <div class="gallery-card__foot">
+                Tree <span>6 parts</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M9 5h10v10" /></svg>
+              </div>
+            </a>
+
+            <a class="gallery-card" href="app.html">
+              <div class="gallery-card__art">
+                <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                  <path d="M60 14c12 12 14 30 12 48H48c-2-18 0-36 12-48Z" />
+                  <circle cx="60" cy="36" r="6" />
+                  <path d="M48 50 34 70l14-6M72 50l14 20-14-6" />
+                  <path class="lime" d="M55 66v12M60 66v18M65 66v12" />
+                </svg>
+              </div>
+              <div class="gallery-card__foot">
+                Spaceship <span>7 parts</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M9 5h10v10" /></svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           FAQ
+           ================================================================ -->
+      <section class="section section--raised" id="faq">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow">Questions</p>
+              <h2 class="section__title">Good to know.</h2>
+            </div>
+            <p class="section__note">Short answers, no small print.</p>
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>Do I need to install anything?</summary>
+              <p>
+                No. The whole studio runs in the browser tab, including the 3D viewport. Your
+                scene lives in memory until you save it as a JSON project file.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need an account?</summary>
+              <p>
+                No account, no email, no sign-in. Press <em>Start creating</em> and you are in
+                the editor. Saving downloads a small JSON file you can load again later.
+              </p>
+            </details>
+            <details>
+              <summary>Is this Blender?</summary>
+              <p>
+                No. Light Blend is its own tool, built from scratch for people who have never
+                opened a 3D app. It has its own shortcuts, wording and look. Nothing here is
+                taken from another 3D package.
+              </p>
+            </details>
+            <details>
+              <summary>What can I export?</summary>
+              <p>
+                PNG stills, GLB model files and animated GIFs, plus a JSON project file that
+                reloads exactly where you left off.
+              </p>
+            </details>
+            <details>
+              <summary>Does the assistant need an API key?</summary>
+              <p>
+                Only if you want it to build for you. Without a key it answers from a built-in
+                knowledge base inside the page and makes no request. Add your own Gemini,
+                Claude or OpenAI key under Key settings and it can turn a sentence into a
+                reviewed plan — the key stays in your browser and is sent only to that provider.
+              </p>
+            </details>
+            <details>
+              <summary>How big can a scene get?</summary>
+              <p>
+                A few dozen shapes comfortably. Light Blend is for learning and quick ideas,
+                not heavy production scenes.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         Footer
+         ================================================================== -->
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div>
+            <a class="mark" href="index.html">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M3.5 3.5h25v14.2L18.3 29.5H3.5z" stroke="currentColor" stroke-width="1.8" />
+                <path class="mark__wedge" d="M28.5 17.7v11.8H18.3z" />
+              </svg>
+              Light Blend
+            </a>
+            <p class="footer__blurb">
+              Cut through the learning curve. A small 3D studio for people who have never
+              opened a 3D app.
+            </p>
+          </div>
+
+          <div class="footer__col">
+            <h3>Create</h3>
+            <ul>
+              <li><a href="app.html">Open the editor</a></li>
+              <li><a href="#gallery">Starter scenes</a></li>
+              <li><a href="#lessons">Lessons</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3>Learn</h3>
+            <ul>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#assistant">Assistant</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3>About</h3>
+            <ul>
+              <li><a href="#faq">Why Light Blend</a></li>
+              <li><a href="app.html">Keyboard shortcuts</a></li>
+              <li><a href="app.html?lesson=first-shape">First lesson</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bar">
+          <span>© 2026 Light Blend · Browser 3D studio</span>
+          <span>Built with Three.js · runs entirely in your browser</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="landing.js"></script>
+</body>
+</html>

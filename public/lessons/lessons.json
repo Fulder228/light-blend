@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "note": "Light Blend lessons. Add a new lesson by adding an object here - no code changes needed. Each step needs title, text, illustration, check; target is optional and drives the spotlight.",
+  "lessons": [
+    {
+      "id": "first-shape",
+      "number": 1,
+      "title": "Your First Shape",
+      "summary": "Add a cube, look around it, and move it with the gizmo.",
+      "minutes": 2,
+      "badge": { "label": "First Shape", "icon": "cube" },
+      "steps": [
+        {
+          "title": "Add a cube",
+          "text": "In the left rail, press **Cube** under Add shape. It lands on the grid in the middle of the viewport.",
+          "illustration": "add-shape",
+          "target": { "selector": "[data-shape=\"cube\"]", "label": "Cube" },
+          "check": { "type": "count", "shape": "cube", "min": 1 },
+          "hint": "Every new shape rests on the grid, so nothing floats."
+        },
+        {
+          "title": "Look around it",
+          "text": "Drag anywhere in the viewport to orbit. Scroll to zoom in, and right-drag to pan.",
+          "illustration": "orbit",
+          "target": { "selector": "#viewport", "label": "Viewport" },
+          "check": { "type": "flag", "name": "orbited" },
+          "hint": "Moving the camera can never break the scene."
+        },
+        {
+          "title": "Select it",
+          "text": "Click the cube once. A lime box wraps it and a gizmo grows out of its centre.",
+          "illustration": "select",
+          "target": { "selector": "#viewport", "label": "Click the shape" },
+          "check": { "type": "selected", "shape": "cube" }
+        },
+        {
+          "title": "Switch to Move",
+          "text": "Press **Move** in the Adjust group, or just hit **1** on your keyboard.",
+          "illustration": "gizmo-move",
+          "target": { "selector": "[data-tool=\"move\"]", "label": "Move" },
+          "check": { "type": "tool", "is": "move" }
+        },
+        {
+          "title": "Drag an arrow",
+          "text": "Pull one of the coloured arrows. The cube slides along that axis while you drag.",
+          "illustration": "gizmo-move",
+          "target": { "selector": "#viewport", "label": "Drag the arrow" },
+          "check": { "type": "moved", "shape": "cube", "min": 0.5 },
+          "hint": "Red is left and right, green is up and down, blue is near and far."
+        },
+        {
+          "title": "Type an exact height",
+          "text": "Open **Shape & colour** in the rail — **Placement** sits at the top. Type **2** into the middle **Position** box and press Enter.",
+          "illustration": "gizmo-move",
+          "target": { "selector": "[data-action=\"toggle-look\"][aria-controls=\"look\"]", "label": "Shape & colour" },
+          "check": { "type": "position", "shape": "cube", "axis": 1, "min": 1.9, "max": 2.1 },
+          "hint": "↑ and ↓ in a box nudge by 0.1, or by half a square with **Grid snap** on."
+        },
+        {
+          "title": "Frame it",
+          "text": "Press **Frame** to centre the view on what is selected. **F** does the same thing.",
+          "illustration": "frame",
+          "target": { "selector": "[data-action=\"frame-selection\"]", "label": "Frame" },
+          "check": { "type": "flag", "name": "framed" }
+        },
+        {
+          "title": "Make it bigger",
+          "text": "Switch to **Scale** with **3**, then drag a cube handle away from the centre.",
+          "illustration": "gizmo-scale",
+          "target": { "selector": "[data-tool=\"scale\"]", "label": "Scale" },
+          "check": { "type": "scale", "min": 1.25 },
+          "hint": "Scale changes the shape itself, so copies keep the new size."
+        }
+      ]
+    },
+    {
+      "id": "colour-and-materials",
+      "number": 2,
+      "title": "Shape & Colour",
+      "summary": "Type exact numbers, then give a shape a colour, metal, matte or see-through.",
+      "minutes": 3,
+      "badge": { "label": "Shape", "icon": "ball" },
+      "steps": [
+        {
+          "title": "Add a shape to paint",
+          "text": "Add a **Cube** — or use a shape you already have from the last lesson.",
+          "illustration": "add-shape",
+          "target": { "selector": "[data-shape=\"cube\"]", "label": "Cube" },
+          "check": { "type": "count", "shape": "cube", "min": 1 },
+          "hint": "Materials always apply to the selected shape."
+        },
+        {
+          "title": "Select it",
+          "text": "Click the shape once. The lime box means it is selected.",
+          "illustration": "select",
+          "target": { "selector": "#viewport", "label": "Click the shape" },
+          "check": { "type": "selected" }
+        },
+        {
+          "title": "Open Shape & colour",
+          "text": "Press **Shape & colour** in the left rail. A slice slides out with the exact numbers and the material controls.",
+          "illustration": "swatches",
+          "target": { "selector": "[data-action=\"toggle-look\"][aria-controls=\"look\"]", "label": "Shape & colour" },
+          "check": { "type": "panel", "is": "look" }
+        },
+        {
+          "title": "Pick a colour",
+          "text": "Choose the **mint** swatch - the soft green one, fifth along. The shape changes instantly.",
+          "illustration": "swatches",
+          "target": { "selector": "[data-color=\"#8fdcc4\"]", "label": "Mint swatch" },
+          "check": { "type": "material", "field": "color", "equals": "#8fdcc4" },
+          "hint": "The colour box under the swatches takes any colour you like."
+        },
+        {
+          "title": "Make it metal",
+          "text": "Pull **Metal** most of the way to the right, then orbit to see the highlight move.",
+          "illustration": "metal",
+          "target": { "selector": "#metal", "label": "Metal" },
+          "check": { "type": "material", "field": "metalness", "min": 0.7 },
+          "hint": "Metal reflects the room, so a dark room makes dark metal."
+        },
+        {
+          "title": "Make it see-through",
+          "text": "Pull **See-through** up to about 40%. The grid starts showing through the shape.",
+          "illustration": "slider",
+          "target": { "selector": "#alpha", "label": "See-through" },
+          "check": { "type": "material", "field": "opacity", "max": 0.75 }
+        },
+        {
+          "title": "Back to solid",
+          "text": "Drag **See-through** back to 0%. Glass is handy, but solid reads better.",
+          "illustration": "solid",
+          "target": { "selector": "#alpha", "label": "See-through" },
+          "check": { "type": "material", "field": "opacity", "min": 0.99 }
+        }
+      ]
+    },
+    {
+      "id": "build-a-character",
+      "number": 3,
+      "title": "Build a Character",
+      "summary": "Stack simple shapes into a little robot you can pose and copy.",
+      "minutes": 4,
+      "badge": { "label": "Character", "icon": "group" },
+      "steps": [
+        {
+          "title": "Start with a head",
+          "text": "Add a **Cube**. This will be the head of your robot.",
+          "illustration": "character",
+          "target": { "selector": "[data-shape=\"cube\"]", "label": "Cube" },
+          "check": { "type": "count", "shape": "cube", "min": 1 }
+        },
+        {
+          "title": "Lift the head",
+          "text": "With **Move** (**1**), drag the green arrow up so there is room for a body underneath.",
+          "illustration": "gizmo-move",
+          "target": { "selector": "#viewport", "label": "Green arrow" },
+          "check": { "type": "position", "shape": "cube", "axis": 1, "min": 1.1 }
+        },
+        {
+          "title": "Add a body",
+          "text": "Add a **Cylinder**. It appears on the grid next to the head.",
+          "illustration": "character",
+          "target": { "selector": "[data-shape=\"cylinder\"]", "label": "Cylinder" },
+          "check": { "type": "count", "shape": "cylinder", "min": 1 }
+        },
+        {
+          "title": "Squash the body",
+          "text": "Select the cylinder, press **3** for Scale, and drag a handle inward to make it stocky.",
+          "illustration": "gizmo-scale",
+          "target": { "selector": "[data-tool=\"scale\"]", "label": "Scale" },
+          "check": { "type": "scale", "shape": "cylinder", "max": 0.92 }
+        },
+        {
+          "title": "Add an eye",
+          "text": "Add a **Ball**. Small shapes make good eyes.",
+          "illustration": "character",
+          "target": { "selector": "[data-shape=\"ball\"]", "label": "Ball" },
+          "check": { "type": "count", "shape": "ball", "min": 1 }
+        },
+        {
+          "title": "Copy the eye",
+          "text": "With the ball selected, press **D** to duplicate it, then move the copy across the face.",
+          "illustration": "duplicate",
+          "target": { "selector": "[data-action=\"duplicate\"]", "label": "Duplicate" },
+          "check": { "type": "count", "shape": "ball", "min": 2 }
+        },
+        {
+          "title": "Group the character",
+          "text": "Shift-click each part, then press **Group**. Moving the group now moves the whole robot.",
+          "illustration": "group",
+          "target": { "selector": "[data-action=\"group\"]", "label": "Group" },
+          "check": { "type": "group", "min": 3 },
+          "hint": "Shift-click adds a shape to the selection instead of replacing it."
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "number": 4,
+      "title": "Lighting",
+      "summary": "Aim the key light, add a fill, and soften the shadows.",
+      "minutes": 3,
+      "badge": { "label": "Light", "icon": "sun" },
+      "steps": [
+        {
+          "title": "Open Scene light",
+          "text": "Press **Scene light** in the left rail. The light rig for the whole scene lives there.",
+          "illustration": "light",
+          "target": { "selector": "[data-action=\"toggle-light\"]", "label": "Scene light" },
+          "check": { "type": "panel", "is": "light" }
+        },
+        {
+          "title": "Turn up the key light",
+          "text": "Pull **Key light** past 3. This is the light that makes the highlights.",
+          "illustration": "light",
+          "target": { "selector": "#light-key", "label": "Key light" },
+          "check": { "type": "light", "field": "key", "min": 3 },
+          "hint": "One strong light beats five weak ones - that is why the key does most of the work."
+        },
+        {
+          "title": "Drop the fill light",
+          "text": "Pull **Fill light** down to about 0.2 so the shadow side goes moody.",
+          "illustration": "light",
+          "target": { "selector": "#light-fill", "label": "Fill light" },
+          "check": { "type": "light", "field": "fill", "max": 0.3 }
+        },
+        {
+          "title": "Soften the shadows",
+          "text": "Pull **Shadow softness** up past 60%. The contact shadow under the shape fades out.",
+          "illustration": "light",
+          "target": { "selector": "#light-softness", "label": "Shadow softness" },
+          "check": { "type": "light", "field": "softness", "min": 0.6 }
+        },
+        {
+          "title": "Look at the shadow side",
+          "text": "Orbit around until you are looking into the shadow. That is where the fill light would help.",
+          "illustration": "orbit",
+          "target": { "selector": "#viewport", "label": "Orbit" },
+          "check": { "type": "manual" }
+        },
+        {
+          "title": "Frame the result",
+          "text": "Press **Frame all** in the top bar so the whole setup fits the view.",
+          "illustration": "frame",
+          "target": { "selector": "[data-action=\"frame-all\"]", "label": "Frame all" },
+          "check": { "type": "flag", "name": "framed" }
+        }
+      ]
+    },
+    {
+      "id": "bouncing-ball",
+      "number": 5,
+      "title": "Your First Animation",
+      "summary": "A bouncing ball: three keyframes, then press play.",
+      "minutes": 4,
+      "badge": { "label": "Motion", "icon": "play" },
+      "steps": [
+        {
+          "title": "Add a ball",
+          "text": "Add a **Ball** and leave it resting on the grid. This is the ball that will bounce.",
+          "illustration": "add-shape",
+          "target": { "selector": "[data-shape=\"ball\"]", "label": "Ball" },
+          "check": { "type": "count", "shape": "ball", "min": 1 }
+        },
+        {
+          "title": "Select the ball",
+          "text": "Click the ball. Keyframes are stored on the selected shape.",
+          "illustration": "select",
+          "target": { "selector": "#viewport", "label": "Click the ball" },
+          "check": { "type": "selected", "shape": "ball" }
+        },
+        {
+          "title": "Keyframe the start",
+          "text": "At frame 1, press **Add keyframe** in the timeline (or **K**). This remembers the ball where it is now.",
+          "illustration": "keyframe",
+          "target": { "selector": "[data-action=\"add-keyframe\"]", "label": "Add keyframe" },
+          "check": { "type": "keys", "min": 1 },
+          "hint": "A lime diamond appears on the ruler so you can find the key again."
+        },
+        {
+          "title": "Jump to frame 40",
+          "text": "Click the timeline ruler at about frame 40, or nudge the frame with **.** a few times.",
+          "illustration": "keyframe",
+          "target": { "selector": "#ruler", "label": "Timeline" },
+          "check": { "type": "frame", "min": 40 }
+        },
+        {
+          "title": "Lift the ball",
+          "text": "Drag the green arrow up. This is the top of the bounce.",
+          "illustration": "gizmo-move",
+          "target": { "selector": "#viewport", "label": "Green arrow" },
+          "check": { "type": "position", "shape": "ball", "axis": 1, "min": 1.3 }
+        },
+        {
+          "title": "Keyframe the top",
+          "text": "Press **K** again. Now the ball has a start and a top, so it will travel between them.",
+          "illustration": "keyframe",
+          "target": { "selector": "[data-action=\"add-keyframe\"]", "label": "Add keyframe" },
+          "check": { "type": "keys", "min": 2 }
+        },
+        {
+          "title": "Close the loop",
+          "text": "Jump to frame 80, drag the ball back down to the grid, and press **K** for the landing.",
+          "illustration": "keyframe",
+          "target": { "selector": "[data-action=\"add-keyframe\"]", "label": "Add keyframe" },
+          "check": { "type": "keys", "min": 3 }
+        },
+        {
+          "title": "Press play",
+          "text": "Hit **Play** in the timeline, or press **Space**. The timeline loops, so the bounce repeats. Then try **Spring** or **Bounce** in the Easing menu to give the landing some weight.",
+          "illustration": "play",
+          "target": { "selector": "[data-action=\"play\"]", "label": "Play" },
+          "check": { "type": "flag", "name": "play" }
+        },
+        {
+          "title": "Let a preset do the motion",
+          "text": "The **Motion** chips sit right under the ruler. With the ball selected, press **Jump** - the whole hop is written in one click. Then press **Space** to watch it.",
+          "illustration": "play",
+          "target": { "selector": "#presets", "label": "Motion chips" },
+          "check": { "type": "flag", "name": "preset" },
+          "hint": "A preset replaces the shape's keyframes, so place the shape first. Ctrl+Z brings your own keys back."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "number": 6,
+      "title": "Export Your Work",
+      "summary": "Save the scene as JSON, then export a PNG still.",
+      "minutes": 2,
+      "badge": { "label": "Exporter", "icon": "download" },
+      "steps": [
+        {
+          "title": "Frame the shot",
+          "text": "Press **Frame all** in the top bar so nothing important is cut off at the edges.",
+          "illustration": "frame",
+          "target": { "selector": "[data-action=\"frame-all\"]", "label": "Frame all" },
+          "check": { "type": "flag", "name": "framed" }
+        },
+        {
+          "title": "Export a PNG",
+          "text": "Press **PNG** in the top bar. A high-resolution still lands in your downloads. The **GIF** button beside it renders your timeline as a looping animation once the scene has keyframes.",
+          "illustration": "export",
+          "target": { "selector": "[data-action=\"export-png\"]", "label": "PNG" },
+          "check": { "type": "flag", "name": "png" }
+        },
+        {
+          "title": "Save the project",
+          "text": "Press **Save**. It writes a small JSON file with every shape, colour and keyframe.",
+          "illustration": "save",
+          "target": { "selector": "[data-action=\"save-project\"]", "label": "Save" },
+          "check": { "type": "flag", "name": "json" },
+          "hint": "JSON is just text, so you can keep it in a notes app or a repo."
+        },
+        {
+          "title": "Open it again",
+          "text": "Press **Open** and pick the file you just saved. The scene comes back exactly as it was.",
+          "illustration": "save",
+          "target": { "selector": "[data-action=\"open-project\"]", "label": "Open" },
+          "check": { "type": "flag", "name": "jsonLoaded" }
+        },
+        {
+          "title": "That is the loop",
+          "text": "Build, frame, export, save. Now do it again with an idea of your own.",
+          "illustration": "export",
+          "check": { "type": "manual" }
+        }
+      ]
+    }
+  ]
+}

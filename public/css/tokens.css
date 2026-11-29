@@ -1,0 +1,167 @@
+/* ============================================================================
+   Light Blend - design tokens
+   Rule of the system: one dark base, one light base, one accent.
+   The accent is reserved for active tools, progress and the primary action.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- palette primitives ------------------------------------------------ */
+  --lime: #d8ff3e;
+  --lime-dim: #c2e637;
+  --lime-soft: rgba(216, 255, 62, 0.14);
+  --lime-line: rgba(216, 255, 62, 0.42);
+  --signal: #ff4d3d;
+
+  /* --- type ------------------------------------------------------------- */
+  --font-display: "Space Grotesk", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Consolas", "SFMono-Regular", monospace;
+
+  --fs-micro: 0.6875rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.875rem;
+  --fs-2xl: 2.625rem;
+  --fs-hero: clamp(2.7rem, 6vw, 4.75rem);
+
+  --tracking-micro: 0.14em;
+  --tracking-tight: -0.02em;
+
+  /* --- space ------------------------------------------------------------ */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+
+  /* --- shape ------------------------------------------------------------ */
+  --cut-xs: 6px;
+  --cut-sm: 9px;
+  --cut-md: 15px;
+  --cut-lg: 26px;
+  --slant: 20px;
+  --hair: 1px;
+
+  /* --- motion ----------------------------------------------------------- */
+  --ease-cut: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 140ms;
+  --dur-2: 220ms;
+  --dur-3: 460ms;
+
+  /* --- layout ----------------------------------------------------------- */
+  --topbar-h: 58px;
+  --rail-w: 198px;
+  --panel-w: 366px;
+  --timeline-h: 132px;
+}
+
+/* --- dark base (default) -------------------------------------------------- */
+[data-theme="dark"] {
+  --bg: #0e1013;
+  --bg-deep: #090b0d;
+  --surface: #14171b;
+  --panel: #1b1f24;
+  --panel-2: #232830;
+  --line: #2a3038;
+  --line-strong: #3b434e;
+  --text: #f5f3ee;
+  --text-dim: #98a0aa;
+  /* faint text still has to clear 4.5:1 on the panel surfaces */
+  --text-faint: #7f8791;
+  --accent: var(--lime);
+  /* The accent as a line, ring or hairline. Lime is a fill on light surfaces;
+     as a hairline it needs to be dark enough to see. */
+  --accent-line: var(--lime);
+  --on-accent: #0e1013;
+  --stage-a: #171c23;
+  --stage-b: #0a0d10;
+  --grid-line: #2b313a;
+  --grid-major: #3a424e;
+  --shadow-hard: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.55));
+  --shadow-soft: 0 26px 70px rgba(0, 0, 0, 0.5);
+  --scrim: rgba(9, 11, 13, 0.72);
+}
+
+/* --- light base ----------------------------------------------------------- */
+[data-theme="light"] {
+  --bg: #f5f3ee;
+  --bg-deep: #e9e5db;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f1eee6;
+  --line: #ddd8cb;
+  --line-strong: #c2bcad;
+  --text: #14171b;
+  --text-dim: #5c6470;
+  --text-faint: #666c75;
+  --accent: var(--lime);
+  /* Dark lime for hairlines, underlines and focus rings on light paper. */
+  --accent-line: #5f7000;
+  --on-accent: #14171b;
+  --stage-a: #f8f6f1;
+  --stage-b: #e6e1d5;
+  --grid-line: #d9d3c5;
+  --grid-major: #bdb6a5;
+  --shadow-hard: drop-shadow(5px 5px 0 rgba(20, 23, 27, 0.18));
+  --shadow-soft: 0 26px 70px rgba(20, 23, 27, 0.14);
+  --scrim: rgba(245, 243, 238, 0.7);
+}
+
+/* ============================================================================
+   Shape primitives - the "cut" language lives here.
+   ========================================================================== */
+
+/* diagonal corner cut: top-left + bottom-right */
+.cut {
+  --c: var(--cut-md);
+  clip-path: polygon(
+    var(--c) 0,
+    100% 0,
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    0 100%,
+    0 var(--c)
+  );
+}
+
+/* slanted edge, right side (left panels) */
+.cut-right {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+
+/* slanted edge, left side (right panels) */
+.cut-left {
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* diagonal seam line that follows a slanted edge */
+.seam-right::after,
+.seam-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--line);
+}
+
+.seam-right::after {
+  clip-path: polygon(
+    calc(100% - var(--slant) - 1px) 0,
+    calc(100% - var(--slant)) 0,
+    100% 100%,
+    calc(100% - 1px) 100%
+  );
+}
+
+.seam-left::before {
+  clip-path: polygon(var(--slant) 0, calc(var(--slant) + 1px) 0, 1px 100%, 0 100%);
+}

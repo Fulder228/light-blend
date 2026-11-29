@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Editor — Light Blend</title>
+  <meta name="description" content="The Light Blend workspace: add shapes, move them with one gizmo, colour them and export your scene." />
+  <meta name="theme-color" content="#0e1013" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <link rel="stylesheet" href="css/lessons.css" />
+  <link rel="stylesheet" href="css/assistant.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+        "gifenc": "https://unpkg.com/gifenc@1.0.3/src/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="sr-only" href="#viewport">Skip to the 3D viewport</a>
+
+  <div class="editor">
+    <!-- =====================================================================
+         Top bar
+         ================================================================== -->
+    <header class="topbar">
+      <div class="topbar__brand">
+        <a class="mark" href="index.html" aria-label="Light Blend home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M3.5 3.5h25v14.2L18.3 29.5H3.5z" stroke="currentColor" stroke-width="1.8" />
+            <path class="mark__wedge" d="M28.5 17.7v11.8H18.3z" />
+          </svg>
+          Light Blend
+        </a>
+        <span class="topbar__rule" aria-hidden="true"></span>
+        <div class="topbar__project">
+          <span>Project</span>
+          <strong id="project-name">Untitled scene</strong>
+        </div>
+      </div>
+
+      <div class="modes" role="group" aria-label="Workspace mode">
+        <button class="modes__btn" type="button" data-action="set-mode" data-mode="guided" aria-pressed="true">Guided</button>
+        <button class="modes__btn" type="button" data-action="set-mode" data-mode="free" aria-pressed="false">Free create</button>
+      </div>
+
+      <div class="topbar__spacer"></div>
+
+      <button class="topbar__count" type="button" data-action="toggle-outliner" aria-expanded="false" aria-controls="outliner" title="Show the object list">
+        <b id="obj-count">0</b> objects
+        <svg class="topbar__count-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 10l5 5 5-5" />
+        </svg>
+      </button>
+
+      <div class="topbar__group">
+        <button class="icon-btn" type="button" data-action="frame-all" aria-label="Frame everything (F)" title="Frame everything (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
+          </svg>
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z" />
+          </svg>
+        </button>
+        <a class="icon-btn" href="account.html" aria-label="Account and my projects" title="Account and my projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.4" />
+            <path d="M5 20c0-4 3.2-6.4 7-6.4s7 2.4 7 6.4" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="topbar__group">
+        <button class="icon-btn" type="button" data-action="toggle-starters" aria-expanded="false" aria-controls="starters" aria-label="Starter scenes" title="Starter scenes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3.6" y="3.6" width="7" height="7" /><rect x="13.4" y="3.6" width="7" height="7" />
+            <rect x="3.6" y="13.4" width="7" height="7" /><rect x="13.4" y="13.4" width="7" height="7" />
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" data-action="save-project" aria-label="Save project as JSON" title="Save project as JSON">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 4h12.5L20 7.5V20H4z" /><path d="M8 4v5.5h7.5V4" /><rect x="8" y="13" width="8" height="7" />
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" data-action="open-project" aria-label="Open a project JSON file" title="Open a project JSON file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 6.5h6.5L12 9h9v10.5H3z" /><path d="M3 6.5V19" />
+          </svg>
+        </button>
+      </div>
+
+      <button class="btn btn--sm" type="button" data-action="export-png">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M12 3v12M8 11l4 4 4-4M4 17v3h16v-3" />
+        </svg>
+        PNG
+      </button>
+
+      <button class="btn btn--sm btn--quiet" type="button" data-action="export-gif" title="Export a looping GIF of the timeline">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="3" y="5.5" width="18" height="13" rx="1" /><path d="M3 9.5h18M3 14.5h18M7.5 5.5v13M16.5 5.5v13" />
+        </svg>
+        GIF
+      </button>
+
+      <button class="btn btn--sm btn--quiet" type="button" data-action="export-glb" title="Export a GLB model of the scene">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M12 3.2 20.2 7.8v8.4L12 20.8 3.8 16.2V7.8z" /><path d="M3.8 7.8 12 12.4l8.2-4.6M12 12.4v8.4" />
+        </svg>
+        GLB
+      </button>
+    </header>
+
+    <!-- =====================================================================
+         Stage: 3D viewport with two slices cut out of it
+         ================================================================== -->
+    <div class="stage" id="stage">
+      <div id="viewport" role="region" tabindex="-1" aria-label="3D viewport. Drag to orbit, scroll to zoom, right-drag to pan."></div>
+
+      <!-- left rail ------------------------------------------------------- -->
+      <aside class="rail seam-right" id="rail" aria-label="Tools">
+        <div class="rail__section">
+          <p class="rail__label"><span>Add shape</span></p>
+          <div class="rail__grid" id="shape-grid"></div>
+        </div>
+
+        <div class="rail__section">
+          <p class="rail__label"><span>Library</span></p>
+          <button class="look-btn" type="button" data-action="toggle-library" aria-expanded="false" aria-controls="library">
+            <span class="look-btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3.6" y="3.6" width="7" height="7" /><rect x="13.4" y="3.6" width="7" height="7" />
+                <rect x="3.6" y="13.4" width="7" height="7" /><rect x="13.4" y="13.4" width="7" height="7" />
+              </svg>
+            </span>
+            <span>Add object</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rail__section">
+          <p class="rail__label"><span>Adjust</span></p>
+          <div class="seg" id="tool-seg" role="group" aria-label="Transform tool"></div>
+        </div>
+
+        <div class="rail__section">
+          <p class="rail__label"><span>Shape</span></p>
+          <button class="look-btn" type="button" data-action="toggle-look" aria-expanded="false" aria-controls="look">
+            <span class="look-btn__swatch" id="look-swatch" aria-hidden="true"></span>
+            <span>Shape &amp; colour</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rail__section">
+          <p class="rail__label"><span>Scene</span></p>
+          <button class="look-btn" type="button" data-action="toggle-light" aria-expanded="false" aria-controls="light">
+            <span class="look-btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="4.2" />
+                <path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" />
+              </svg>
+            </span>
+            <span>Scene light</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button class="look-btn" type="button" data-action="toggle-mods" aria-expanded="false" aria-controls="mods">
+            <span class="look-btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="7.4" />
+                <path d="M8.4 12h7.2" />
+              </svg>
+            </span>
+            <span>Modifiers</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rail__section">
+          <p class="rail__label"><span>Object</span></p>
+          <div class="rail__actions" id="object-actions"></div>
+        </div>
+      </aside>
+
+      <!-- shape & colour slice -------------------------------------------- -->
+      <aside class="look" id="look" data-open="false" aria-label="Shape and colour" aria-hidden="true">
+        <div class="look__head">
+          <h2 class="look__title">Shape &amp; colour</h2>
+          <button class="icon-btn" type="button" data-action="toggle-look" aria-label="Close shape panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <div id="look-body"></div>
+      </aside>
+
+      <!-- scene light slice ------------------------------------------------ -->
+      <aside class="look" id="light" data-open="false" aria-hidden="true" aria-label="Scene lighting">
+        <div class="look__head">
+          <h2 class="look__title">Scene light</h2>
+          <button class="icon-btn" type="button" data-action="toggle-light" aria-label="Close lighting panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <div id="light-body"></div>
+      </aside>
+
+      <!-- modifiers slice -------------------------------------------------- -->
+      <aside class="look" id="mods" data-open="false" aria-hidden="true" aria-label="Modifiers">
+        <div class="look__head">
+          <h2 class="look__title">Modifiers</h2>
+          <button class="icon-btn" type="button" data-action="toggle-mods" aria-label="Close modifiers panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <div id="mods-body"></div>
+      </aside>
+
+      <!-- starter scenes slice ---------------------------------------------- -->
+      <aside class="look" id="starters" data-open="false" aria-hidden="true" aria-labelledby="starters-title">
+        <div class="look__head">
+          <h2 class="look__title" id="starters-title">Starter scenes</h2>
+          <button class="icon-btn" type="button" data-action="toggle-starters" aria-label="Close starter scenes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <div id="starters-body"></div>
+      </aside>
+
+      <!-- add object slice -------------------------------------------------- -->
+      <aside class="look" id="library" data-open="false" aria-hidden="true" aria-labelledby="library-title">
+        <div class="look__head look__head--stack">
+          <div class="look__head-row">
+            <h2 class="look__title" id="library-title">Add object</h2>
+            <button class="icon-btn" type="button" data-action="toggle-library" aria-label="Close object library">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 5l14 14M19 5 5 19" />
+              </svg>
+            </button>
+          </div>
+          <div id="library-search-slot"></div>
+        </div>
+        <div id="library-body"></div>
+      </aside>
+
+      <!-- object list slice ------------------------------------------------- -->
+      <aside class="look" id="outliner" data-open="false" aria-hidden="true" aria-labelledby="outliner-title">
+        <div class="look__head">
+          <h2 class="look__title" id="outliner-title">Objects</h2>
+          <button class="icon-btn" type="button" data-action="toggle-outliner" aria-label="Close object list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <div id="outliner-body"></div>
+      </aside>
+
+      <!-- right learning panel --------------------------------------------- -->
+      <aside class="rightpanel seam-left" aria-label="Learn and assistant panel">
+        <div class="tabs" role="tablist" aria-label="Learning panel">
+          <button class="tab" type="button" role="tab" id="tab-lessons" aria-controls="panel-lessons" aria-selected="true">Lessons</button>
+          <button class="tab" type="button" role="tab" id="tab-assistant" aria-controls="panel-assistant" aria-selected="false" tabindex="-1">Assistant</button>
+          <button class="icon-btn panel-close" type="button" data-action="toggle-learn" aria-label="Close lessons and assistant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="panel-body" id="panel-lessons" role="tabpanel" aria-labelledby="tab-lessons">
+          <div id="lessons-root"></div>
+        </div>
+
+        <div class="panel-body panel-body--chat" id="panel-assistant" role="tabpanel" aria-labelledby="tab-assistant" hidden>
+          <div class="assistant" id="assistant-root"></div>
+        </div>
+      </aside>
+
+      <!-- viewport overlays ------------------------------------------------ -->
+      <div class="vp-overlay">
+        <div class="vp-meta">
+          <span class="chip" id="vp-selected" role="status">Nothing selected</span>
+        </div>
+
+        <div class="vp-center" id="vp-center"></div>
+
+        <div class="vp-hint">
+          <span>Drag <kbd>orbit</kbd></span>
+          <span>Scroll <kbd>zoom</kbd></span>
+          <span>Right-drag <kbd>pan</kbd></span>
+          <span><kbd>F</kbd> frame</span>
+        </div>
+
+        <!-- phones only: the learning panel is a drawer, not a third column -->
+        <button class="learn-fab" type="button" data-action="toggle-learn" aria-expanded="false" aria-controls="panel-lessons">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 5.5h6.2A2.8 2.8 0 0 1 13 8.3V19a2 2 0 0 0-2-2H4z" />
+            <path d="M20 5.5h-4.2A2.8 2.8 0 0 0 13 8.3V19a2 2 0 0 1 2-2h5z" />
+          </svg>
+          Lessons
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         Timeline shelf
+         ================================================================== -->
+    <section class="timeline" aria-label="Animation timeline">
+      <div class="transport">
+        <div class="transport__frame">
+          <b id="frame-num">01</b>
+          <span>/ <span id="frame-total">120</span></span>
+        </div>
+        <div class="transport__btns">
+          <button class="icon-btn" type="button" data-action="frame-prev" aria-label="Previous frame">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M18 6 9 12l9 6z" /><path d="M6 5v14" />
+            </svg>
+          </button>
+          <button class="icon-btn" type="button" data-action="play" aria-label="Play animation" aria-keyshortcuts="Space">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M8 5.5 19 12 8 18.5z" />
+            </svg>
+          </button>
+          <button class="icon-btn" type="button" data-action="frame-next" aria-label="Next frame">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M6 6l9 6-9 6z" /><path d="M18 5v14" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="timeline__mid">
+        <div class="ruler-wrap">
+          <div class="ruler" id="ruler" role="slider" aria-label="Current frame" aria-valuemin="1" aria-valuemax="120" aria-valuenow="1" tabindex="0">
+            <div class="playhead" id="playhead"></div>
+          </div>
+        </div>
+        <div class="presets" id="presets" role="group" aria-label="One-click motion presets"></div>
+        <p class="timeline__hint" id="timeline-hint">
+          Select a shape and press K to add a keyframe at the current frame.
+        </p>
+      </div>
+
+      <div class="timeline__right">
+        <div class="keyrow">
+          <button class="btn btn--sm btn--accent" type="button" data-action="add-keyframe" aria-keyshortcuts="K">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 4l7 8-7 8-7-8z" />
+            </svg>
+            <span data-key-label>Add keyframe</span>
+          </button>
+          <button class="icon-btn" type="button" data-action="delete-keyframe"
+            aria-label="Delete keyframe at this frame" title="Delete keyframe at this frame" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 7h16M9.2 7V4.4h5.6V7M6.6 7l1 13.4h8.8L17.4 7" /><path d="M10 10.8v6M14 10.8v6" />
+            </svg>
+          </button>
+        </div>
+        <span class="timeline__label">Easing</span>
+        <select class="select" id="easing" aria-label="Easing curve">
+          <option value="linear">Linear</option>
+          <option value="easeInOut">Ease in-out</option>
+          <option value="spring">Spring</option>
+          <option value="bounce">Bounce</option>
+        </select>
+      </div>
+    </section>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
